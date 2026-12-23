@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5LM3 Pasaporte - Unidad 4 El Camino</title><style>:root{--cover:#7b1e2e;--cover2:#5a1421;--gold:#e0b04a;--paper:#fbf5e6;--paper2:#f2e8d0;--ink:#2b2420;--soft:#6b5f55;--ok:#2e7d4f;--okbg:#e4f3ea;--ko:#c0392b;--kobg:#fbe7e4;--blue:#2a4d8f;--line:#d9ccb0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#e9dfc8;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+#app{max-width:760px;margin:0 auto;padding:12px 12px 40px}
+h2,h3{font-family:Georgia,"Times New Roman",serif;margin:.2em 0 .5em}
+h2{font-size:1.5rem}h3{font-size:1.15rem}
+p{margin:.4em 0}
+.small{font-size:.88rem;color:var(--soft)}
+.center{text-align:center}
+.cover{background:linear-gradient(160deg,var(--cover),var(--cover2));color:#fff;border-radius:16px;padding:22px 18px;text-align:center;border:3px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.25);margin-bottom:12px}
+.crest{font-size:2.2rem;color:var(--gold);line-height:1}
+.ctitle{font-family:Georgia,serif;font-size:1.7rem;font-weight:bold;letter-spacing:.04em;margin-top:4px}
+.csub{color:#f3d9a0;font-size:1rem;margin-top:2px}
+.cwho{margin-top:10px;background:rgba(255,255,255,.14);display:inline-block;padding:4px 14px;border-radius:99px;font-size:.95rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+label{display:block;margin:10px 0;font-weight:600;font-size:.95rem}
+input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;margin-top:4px;font-size:16px}
+input:focus{outline:none;border-color:var(--blue)}
+.ans{font-size:1.15rem}
+.err{color:var(--ko);font-weight:600;min-height:1.2em}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-weight:700;background:var(--cover);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;min-height:46px}
+.btn:hover{background:var(--cover2)}
+.btn.big{width:100%;font-size:1.1rem}
+.btn.ghost{background:#fff;color:var(--cover);border:2px solid var(--cover)}
+.btn.danger{background:var(--ko)}
+.link{background:none;border:0;color:var(--soft);font:inherit;cursor:pointer;padding:4px 0}
+.prog{display:flex;align-items:center;gap:10px}
+.prog span{white-space:nowrap;font-weight:700}
+.progbar{flex:1;height:14px;background:var(--paper2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.progbar.thin{height:8px;margin:4px 0 10px}
+.progbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#c98a1a);transition:width .3s}
+.grid{display:grid;gap:10px;margin-bottom:12px}
+.card{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;width:100%;min-height:78px}
+.card:hover{border-color:var(--cover)}
+.card.done{border-color:var(--ok);background:#f3faf5}
+.card.final{border-style:dashed}
+.card.locked{opacity:.55;cursor:not-allowed}
+.cemoji{font-size:2rem;flex:0 0 auto}
+.ctxt{flex:1;min-width:0}
+.ctxt b{display:block;font-family:Georgia,serif;font-size:1.05rem}
+.ctxt small{display:block;color:var(--soft);font-size:.85rem}
+.ctxt em{display:block;font-style:normal;font-size:.82rem;color:var(--blue);font-weight:600;margin-top:2px}
+.stamp{flex:0 0 auto;width:68px;height:68px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7rem;text-align:center}
+.stamp.off{border:2px dashed var(--line);color:var(--soft);font-size:.8rem}
+.stamp.on{border:3px double var(--cover);color:var(--cover);font-weight:800;letter-spacing:.06em;background:rgba(123,30,46,.06);animation:pop .5s ease-out}
+.stamp.on b{font-size:.62rem;font-weight:700}
+.stamp.big{width:110px;height:110px;margin:8px auto;font-size:1rem}
+.stamp.big b{font-size:.8rem}
+@keyframes pop{0%{transform:scale(2.4) rotate(-20deg);opacity:0}70%{transform:scale(.92)}100%{opacity:1}}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--soft);font-size:.95rem}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.qtext{font-size:1.15rem;margin-bottom:12px}
+.ctx{background:#fff;border-left:4px solid var(--gold);padding:10px 12px;border-radius:6px;margin-bottom:12px;font-size:.95rem;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--kobg);border-color:var(--ko)}
+.opt:disabled{cursor:default}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.key{font:inherit;font-size:1.05rem;min-width:40px;height:40px;background:#fff;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+.key:hover{border-color:var(--blue)}
+.hint{color:var(--blue);font-weight:600;margin-top:8px;min-height:1.2em;letter-spacing:.05em}
+.tilezone,.tilebank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:10px;min-height:56px}
+.tilezone{background:#fff;border:2px dashed var(--line);margin-bottom:10px}
+.tilebank{background:var(--paper2)}
+.tile{font:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:42px}
+.tile.in{border-color:var(--blue)}
+.ph{color:var(--soft);font-size:.9rem;align-self:center}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;border:2px solid}
+.fb.good{background:var(--okbg);border-color:var(--ok)}
+.fb.bad{background:var(--kobg);border-color:var(--ko)}
+.corr{color:var(--ok)}
+.ex{margin-top:6px;font-size:.92rem;color:var(--soft)}
+.bigscore{font-family:Georgia,serif;font-size:2.4rem;font-weight:bold;margin:6px 0}
+.bigscore small{font-size:1rem}
+.bigscore.ok{color:var(--ok)}.bigscore.ko{color:var(--cover)}
+.msg{font-size:1.1rem}
+.rev{list-style:none;padding:0;margin:0}
+.rev li{padding:8px 0;border-bottom:1px solid var(--line)}
+.rev li:last-child{border:0}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;word-break:break-all;background:#fff;border:2px dashed var(--cover);border-radius:10px;padding:14px;text-align:center;font-weight:700;margin:10px 0;user-select:all}
+.foot{text-align:center;margin-top:18px}
+.foot a{color:var(--soft);font-size:.8rem;text-decoration:none}
+@media(max-width:480px){body{font-size:16px}.stamp{width:58px;height:58px}.ctitle{font-size:1.4rem}}
+@media print{body{background:#fff}.foot,.btn,.key{display:none}}
+
+.qhead .btn.small{min-height:38px;padding:6px 12px;font-size:.9rem}
+.qtitle{font-family:Georgia,serif;font-weight:bold;color:var(--cover);margin:6px 0 2px}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.matchgrid button.m{display:block;width:100%;font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;min-height:46px}
+.matchgrid button.m.sel{box-shadow:0 0 0 3px var(--gold)}
+.m.pair.c0{background:#fde8e8;border-color:#d9534f}.m.pair.c1{background:#e6f0fd;border-color:#2a6fdb}
+.m.pair.c2{background:#e6f6ea;border-color:#2e9e57}.m.pair.c3{background:#fdf3d9;border-color:#d99a1a}
+.m.pair.c4{background:#efe6fb;border-color:#7b4fc7}.m.pair.c5{background:#e1f5f5;border-color:#1c9a9a}
+small{font-weight:400;color:var(--soft)}
+</style></head><body><div id="app"></div><noscript>Ce jeu a besoin de JavaScript.</noscript><script>
+/* ===== Aides de construction des questions ===== */
+var H = (function () {
+  function arr(a) { return [].concat(a); }
+  var PRN = ['yo', 'tú', 'él / ella / usted', 'nosotros / nosotras', 'vosotros / vosotras', 'ellos / ellas / ustedes'];
+  var END = {
+    ar: ['o', 'as', 'a', 'amos', 'áis', 'an'],
+    er: ['o', 'es', 'e', 'emos', 'éis', 'en'],
+    ir: ['o', 'es', 'e', 'imos', 'ís', 'en']
+  };
+  return {
+    /* réponse tapée */
+    T: function (q, a, o) { o = o || {}; return { t: 'typed', q: q, a: arr(a), conj: o.conj, optart: o.optart, strict: o.strict, ex: o.ex }; },
+    /* choix multiple : a = bonne réponse (texte) */
+    M: function (q, opts, a, ex) { return { t: 'mcq', q: q, opts: opts, a: a, ex: ex }; },
+    /* association : pairs = [[gauche, droite], …] ; k paires tirées au hasard à chaque essai */
+    X: function (q, pairs, k) { return { t: 'match', q: q, pairs: pairs, k: k || 4 }; },
+    /* mots à remettre dans l’ordre */
+    W: function (q, words, a, alt) { return { t: 'tiles', q: q, words: words, a: a, alt: alt || [] }; },
+    /* choix multiple dont les mauvaises réponses sont tirées d’une liste */
+    P: function (q, correct, pool, ex, n) {
+      var bad = pool.filter(function (x) { return x !== correct; });
+      for (var i = bad.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = bad[i]; bad[i] = bad[j]; bad[j] = t; }
+      return { t: 'mcq', q: q, opts: [correct].concat(bad.slice(0, (n || 4) - 1)), a: correct, ex: ex, dyn: true };
+    },
+    /* formes régulières */
+    reg: function (inf) {
+      var st = inf.slice(0, -2), e = END[inf.slice(-2)];
+      return e.map(function (x) { return st + x; });
+    },
+    /* conjugaison : une question par personne */
+    conj: function (inf, forms, extra) {
+      return forms.map(function (f, i) {
+        return { t: 'typed', q: 'Conjugue au présent : <b>' + PRN[i] + '</b> + <b>' + inf + '</b>' + (extra || ''), a: arr(f), conj: 1 };
+      });
+    },
+    flat: function (lists) { return [].concat.apply([], lists); }
+  };
+})();
+
+/* ===== DONNÉES : UNIDAD 4 — EL CAMINO DE SANTIAGO ===== */
+var T = H.T, M = H.M, W = H.W, P = H.P;
+function pick(list, x) { return list.indexOf(x) === -1; }
+/* une entrée par mot : à chaque essai, soit FR → ES à écrire, soit ES → FR à choisir */
+function voc(list) {
+  var fr = list.map(function (v) { return v[0]; });
+  return list.map(function (v) {
+    var es = [].concat(v[1]);
+    var w = T('En espagnol' + (/^(el|la|los|las) /.test(es[0]) ? ' (avec l’article)' : '') + ' : <b>' + v[0] + '</b>', es);
+    var c = P('Que veut dire « <b>' + es[0] + '</b> » ?', v[0], fr);
+    return { alts: [w, w, c] };
+  });
+}
+
+var GUSTV = voc([
+  ['j’adore', 'me encanta'], ['j’aime beaucoup', 'me gusta mucho'], ['j’aime bien', 'me gusta'], ['je n’aime pas', 'no me gusta'], ['je n’aime pas du tout', 'no me gusta nada'],
+  ['ça m’est égal', 'me da igual'], ['je déteste', ['detesto', 'odio']], ['adorer, ravir (comme « gustar »)', 'encantar'], ['déranger', 'molestar'],
+  ['aller bien (un vêtement à quelqu’un)', 'quedar bien'], ['aller mal (un vêtement à quelqu’un)', 'quedar mal'], ['être sympathique à quelqu’un', 'caer bien'], ['être antipathique à quelqu’un', 'caer mal'],
+  ['fatiguer', 'cansar'], ['impressionner', 'impresionar'], ['avoir de l’importance pour quelqu’un', 'importar'], ['déplaire', 'disgustar'], ['intéresser', 'interesar'],
+  ['réjouir', 'alegrar'], ['avoir envie de (comme « gustar »)', 'apetecer'], ['moi aussi', 'a mí también'], ['moi non plus', 'a mí tampoco'], ['moi si (en réponse à une négation)', 'a mí sí'], ['moi non', 'a mí no']
+]);
+var gustPron = [
+  ['A mí ___ gustan las montañas.', 'me'], ['A ti ___ encanta caminar.', 'te'], ['A Clara ___ gusta la naturaleza.', 'le'], ['A nosotros ___ interesan los pueblos.', 'nos'],
+  ['A vosotros ___ molesta la lluvia.', 'os'], ['A los peregrinos ___ gusta el albergue.', 'les'], ['A Miguel ___ cansan las cuestas.', 'le'], ['A mis amigos ___ encanta viajar.', 'les'],
+  ['A usted ___ gusta Galicia, ¿verdad?', 'le'], ['A mi hermana y a mí ___ gustan los museos.', 'nos']
+].map(function (x) { return T('Complète avec le pronom : <b>' + x[0] + '</b>', [x[1]]); });
+var gustVerb = [
+  ['Me ___ las playas. (<i>gustar</i>)', 'gustan'], ['Me ___ caminar. (<i>gustar</i>)', 'gusta'], ['Nos ___ el paisaje. (<i>encantar</i>)', 'encanta'], ['¿Te ___ los animales? (<i>gustar</i>)', 'gustan'],
+  ['Le ___ las iglesias antiguas. (<i>interesar</i>)', 'interesan'], ['Les ___ el ruido. (<i>molestar</i>)', 'molesta'], ['Me ___ mal tus amigos. (<i>caer</i>)', 'caen'], ['Ese sombrero te ___ muy bien. (<i>quedar</i>)', 'queda'],
+  ['Me ___ los pies después de andar. (<i>doler</i> : « avoir mal »)', 'duelen'], ['A Clara le ___ sacar fotos. (<i>encantar</i>)', 'encanta']
+].map(function (x) { return T(x[0], [x[1]]); }).filter(function (q) { return q.q.indexOf('doler') === -1; });
+var gustMcq = [
+  M('« Me gusta el chocolate. » Tu es d’accord :', ['A mí también.', 'A mí tampoco.', 'A mí no.', 'A mí sí.'], 'A mí también.'),
+  M('« No me gusta el café. » Tu es d’accord :', ['A mí tampoco.', 'A mí también.', 'A mí sí.', 'Yo también.'], 'A mí tampoco.'),
+  M('« No me gusta la lluvia. » Toi, tu l’aimes :', ['A mí sí.', 'A mí no.', 'A mí tampoco.', 'A mí también.'], 'A mí sí.'),
+  M('« Me encanta el calor. » Pas toi :', ['A mí no.', 'A mí sí.', 'A mí tampoco.', 'A mí también.'], 'A mí no.'),
+  M('Quelle phrase est correcte ?', ['Me gustan los perros.', 'Me gusta los perros.', 'Yo gusto los perros.', 'Me gustan el perro.'], 'Me gustan los perros.'),
+  M('Quelle phrase est correcte ?', ['A Juan le gusta bailar.', 'Juan gusta bailar.', 'A Juan se gusta bailar.', 'A Juan le gustan bailar.'], 'A Juan le gusta bailar.')
+];
+
+var ALOJ = voc([
+  ['le logement', 'el alojamiento'], ['l’auberge (de pèlerins)', 'el albergue'], ['l’auberge de jeunesse', 'el albergue juvenil'], ['l’hôtel', 'el hotel'], ['le petit hôtel simple', 'el hostal'], ['la pension', 'la pensión'],
+  ['le camping', 'el camping'], ['l’hôtel de luxe géré par l’État (dans un bâtiment historique)', 'el parador'], ['le gîte rural', 'la casa rural'], ['la ferme catalane', 'la masía'], ['l’appartement rural', 'el apartamento rural'], ['camper', 'acampar']
+]);
+var MOCH = voc([
+  ['le sac à dos', 'la mochila'], ['les vêtements légers', 'la ropa ligera'], ['la gourde (calebasse)', 'la calabaza'], ['la coquille Saint-Jacques', 'la vieira'], ['le bâton de marche', 'el bastón'],
+  ['la carte (plan)', 'el mapa'], ['le chapeau', 'el sombrero'], ['la cape', 'la capa'], ['la besace', 'la alforja'], ['les bottes', 'las botas'], ['le sac de couchage', 'el saco de dormir'],
+  ['l’imperméable', 'el impermeable'], ['le papier et le crayon', 'el papel y el lápiz'], ['les chaussettes', 'los calcetines'], ['les sandales', 'las sandalias']
+]);
+var TIEMPO = voc([
+  ['quel temps fait-il ?', '¿qué tiempo hace?'], ['il fait beau', 'hace buen tiempo'], ['il fait froid', 'hace frío'], ['il fait chaud', 'hace calor'], ['il y a du soleil (avec « hacer »)', 'hace sol'], ['il y a du vent (avec « hacer »)', 'hace viento'],
+  ['il pleut', 'llueve'], ['la pluie', 'la lluvia'], ['il neige', 'nieva'], ['la neige', 'la nieve'], ['c’est nuageux', 'está nublado'], ['partiellement ensoleillé', 'parcialmente soleado'], ['ensoleillé', 'soleado'],
+  ['pluvieux', 'lluvioso'], ['venteux', 'ventoso'], ['le tonnerre', ['los truenos', 'el trueno']], ['l’arc-en-ciel', 'el arcoíris'], ['la tornade', 'el tornado'], ['la sécheresse', 'la sequía'], ['l’inondation', 'la inundación'],
+  ['le tremblement de terre', 'el terremoto'], ['l’éruption volcanique', 'la erupción volcánica'], ['rien (pas du tout)', 'nada'], ['peu', 'poco'], ['assez', 'bastante'], ['beaucoup', 'mucho'], ['trop', 'demasiado']
+]);
+var muy = [
+  ['En el norte llueve ___.', 'mucho'], ['Hace ___ calor este año.', 'mucho'], ['El clima de la costa es ___ húmedo.', 'muy'], ['En invierno hace ___ frío en el centro.', 'mucho'], ['En Cadaqués hace ___ viento.', 'mucho'],
+  ['El albergue está ___ limpio.', 'muy'], ['Hay ___ nieve en la montaña.', 'mucha'], ['Conocemos a ___ peregrinos.', 'muchos'], ['El paisaje es ___ bonito.', 'muy'], ['Caminamos ___ despacio.', 'muy'], ['Hay ___ nubes hoy.', 'muchas'], ['Estoy ___ cansada.', 'muy'], ['Me gusta ___ Galicia.', 'mucho']
+].map(function (x) { return T('<i>muy</i> ou <i>mucho / mucha / muchos / muchas</i> ? <b>' + x[0] + '</b>', [x[1]]); });
+
+var DEP = voc([
+  ['le base-ball', 'el béisbol'], ['le volley', 'el voleibol'], ['la plongée', 'el buceo'], ['le football', 'el fútbol'], ['l’escalade', ['la escalada', 'la escalada de montaña']], ['le hockey', 'el hockey'], ['le cyclisme', 'el ciclismo'],
+  ['les arts martiaux', 'las artes marciales'], ['le ski', 'el esquí'], ['le patinage', 'el patinaje'], ['la natation', 'la natación'], ['la gymnastique', 'la gimnasia'], ['le tir à l’arc', ['el tiro con arco', 'el tiro al arco']],
+  ['le basket', ['el baloncesto', 'el basquetbol']], ['le skate', ['el monopatín', 'el patinete', 'andar en patineta']], ['le tennis', 'el tenis'],
+  ['la raquette', 'la raqueta'], ['le casque', 'el casco'], ['le but (les cages)', 'la portería'], ['la planche', 'la tabla'], ['la crosse / le club', 'el palo'], ['le panier', 'la canasta'], ['le maillot de bain', 'el bañador'],
+  ['la batte', 'el bate'], ['le bonnet', 'el gorro'], ['les skis', 'los esquís'], ['le filet', 'la red'], ['le bateau', 'el barco'], ['les patins', 'los patines'], ['le vélo', 'la bicicleta']
+]);
+var SEV = voc([
+  ['être méchant', 'ser malo'], ['être malade', 'estar malo'], ['être malin', 'ser listo'], ['être prêt', 'estar listo'], ['être bon, gentil', 'ser bueno'], ['avoir bon goût (un plat : « estar… »)', 'estar bueno'],
+  ['être vieux', 'ser viejo'], ['être abîmé / avoir pris un coup de vieux', 'estar viejo'], ['être vert (la couleur)', 'ser verde'], ['ne pas être mûr', 'estar verde'], ['être brun, avoir la peau foncée', 'ser moreno'], ['être bronzé', 'estar moreno'],
+  ['être riche', 'ser rico'], ['être savoureux', 'estar rico'], ['être ouvert d’esprit', 'ser abierto'], ['être ouvert (pas fermé)', 'estar abierto'], ['être renfermé', 'ser cerrado'], ['être fermé', 'estar cerrado']
+]);
+var seg = [
+  ['El piso ___ en un barrio céntrico.', 'está'], ['El piso ___ pequeño.', 'es'], ['Su casa ___ en la calle Goya.', 'está'], ['El metro ___ más rápido que el autobús.', 'es'], ['Fumar no ___ bueno.', 'es'],
+  ['El hospital ___ lejos de mi casa.', 'está'], ['Este ejercicio ___ mal.', 'está'], ['La escuela ___ al lado de la parada.', 'está'], ['Mis primos ___ muy amables.', 'son'], ['Hoy mi hermana ___ muy nerviosa.', 'está'],
+  ['Algunas personas ___ bastante egoístas.', 'son'], ['Por las mañanas yo siempre ___ contento.', 'estoy'], ['Esa señora ___ una pesada.', 'es'], ['Después de la siesta, los niños ___ muy tranquilos.', 'están'],
+  ['Este ___ Luis.', 'es'], ['¿Dónde ___ mis gafas?', 'están'], ['Luis ___ el hermano de Alberto.', 'es'], ['En invierno a las seis ya ___ de noche.', 'es']
+].map(function (x) { return T('<i>ser</i> ou <i>estar</i> au présent ? <b>' + x[0] + '</b>', [x[1]]); });
+
+var REG = voc([
+  ['l’éventail', 'el abanico'], ['l’huile d’olive', 'el aceite de oliva'], ['les espadrilles', 'las alpargatas'], ['le safran', 'el azafrán'], ['la bouteille de vin', 'la botella de vino'], ['les castagnettes', 'las castañuelas'],
+  ['la céramique andalouse', 'la cerámica andaluza'], ['les figurines de taureaux', 'las figuras de toros'], ['les figurines de flamenco', 'las figuras flamencas'], ['les aimants avec des monuments', 'los imanes con monumentos'],
+  ['le jambon ibérique', 'el jamón ibérico'], ['les foulards basques', 'los pañuelos vascos'], ['le fromage manchego', 'el queso manchego'], ['le cidre asturien', 'la sidra asturiana'], ['le touron (nougat)', 'el turrón'],
+  ['les pâtisseries', 'los pasteles'], ['les pralines / chocolats', 'los bombones'], ['les fleurs', 'las flores'], ['l’eau de Cologne', 'la colonia'], ['un petit électroménager', 'un pequeño electrodoméstico'], ['offrir (un cadeau)', 'regalar']
+]);
+var TIE = voc([
+  ['la boulangerie', 'la panadería'], ['la pâtisserie (magasin)', 'la pastelería'], ['le magasin de fruits', 'la frutería'], ['la boucherie', 'la carnicería'], ['le magasin d’alimentation', 'la tienda de alimentación'], ['la pharmacie', 'la farmacia'],
+  ['la librairie', 'la librería'], ['la bijouterie', 'la joyería'], ['la parfumerie', 'la perfumería'], ['le café (établissement)', 'la cafetería'], ['le glacier', 'la heladería'], ['le bureau de tabac', 'el estanco'],
+  ['la mercerie', 'la mercería'], ['la quincaillerie', 'la ferretería'], ['le magasin de souvenirs', 'la tienda de recuerdos'], ['le magasin de vêtements', 'la tienda de ropa'], ['le marché', 'el mercado'], ['le marché ambulant / aux puces', 'el mercadillo'], ['le centre commercial', 'el centro comercial']
+]);
+var SHOPS = ['la farmacia', 'la panadería', 'el estanco', 'la frutería', 'la ferretería', 'la mercería', 'la librería', 'la joyería', 'la perfumería', 'la pastelería', 'la carnicería'];
+var donde = [['una caja de aspirinas', 'la farmacia'], ['una barra de pan', 'la panadería'], ['unos sellos', 'el estanco'], ['medio kilo de limones', 'la frutería'], ['un martillo (un marteau)', 'la ferretería'], ['un ovillo de lana (une pelote de laine)', 'la mercería'], ['una novela', 'la librería'], ['un reloj de oro', 'la joyería'], ['una tarta de Santiago', 'la pastelería'], ['un perfume', 'la perfumería']
+].map(function (x) { return P('¿Dónde compras <b>' + x[0] + '</b>?', x[1], SHOPS); });
+
+function PP(inf, part, label) {
+  var h = ['he', 'has', 'ha', 'hemos', 'habéis', 'han'], who = ['yo', 'tú', 'él / ella / usted', 'nosotros / nosotras', 'vosotros / vosotras', 'ellos / ellas / ustedes'];
+  return h.map(function (a, i) {
+    return { t: 'typed', q: 'Pretérito perfecto : <b>' + who[i] + '</b> + <b>' + inf + '</b>', a: [].concat(part).map(function (p) { return a + ' ' + p; }), conj: 1 };
+  });
+}
+var perReg = H.flat([['hablar', 'hablado'], ['caminar', 'caminado'], ['visitar', 'visitado'], ['probar', 'probado'], ['llegar', 'llegado'], ['reservar', 'reservado'], ['aprender', 'aprendido'], ['comer', 'comido'], ['beber', 'bebido'], ['conocer', 'conocido'], ['vivir', 'vivido'], ['salir', 'salido'], ['dormir', 'dormido'], ['subir', 'subido']].map(function (v) { return PP(v[0], v[1]); }));
+var IRR = [['abrir', 'abierto'], ['decir', 'dicho'], ['escribir', 'escrito'], ['hacer', 'hecho'], ['morir', 'muerto'], ['poner', 'puesto'], ['resolver', 'resuelto'], ['ver', 'visto'], ['volver', 'vuelto'], ['freír', ['frito', 'freído']]];
+var perPart = IRR.map(function (v) { return T('Participe passé de <b>' + v[0] + '</b> :', [].concat(v[1])); });
+var perIrr = H.flat(IRR.map(function (v) { return PP(v[0], v[1]); }));
+var perUse = [
+  M('Le <i>pretérito perfecto</i> se forme avec…', ['haber au présent + participe passé', 'ser au présent + participe passé', 'estar + gérondif', 'ir a + infinitif'], 'haber au présent + participe passé'),
+  M('Quel marqueur appelle le <i>pretérito perfecto</i> ?', ['esta semana', 'ayer', 'el año pasado', 'mañana'], 'esta semana'),
+  M('Le participe des verbes en <b>-ar</b> se termine par…', ['-ado', '-ido', '-ando', '-ada siempre'], '-ado'),
+  M('« ¿___ estado alguna vez en Galicia? » (tú)', ['Has', 'He', 'Ha', 'Han'], 'Has')
+];
+
+var TXT = '<b>Un viaje inolvidable</b><br>Desde el siglo IX, miles de peregrinos viajan hacia Santiago de Compostela, donde, supuestamente, se encuentra la tumba del apóstol Santiago. Algunos hacen el Camino por motivos religiosos, otros para hacer turismo o deporte, para meditar o para conocer gente. Viajan a pie, en bicicleta o a caballo, solos o en grupo. Pero, en todos los casos, viven una aventura personal inolvidable, rodeados de naturaleza y de paisajes variadísimos, pasando por pueblos llenos de encanto, de historia y de monumentos. En 1987, el Consejo de Europa reconoció el Camino de Santiago como el primer Itinerario Cultural Europeo. La Unesco declaró Patrimonio de la Humanidad la ciudad de Santiago de Compostela en 1985 y el Camino en 1993.';
+function R(q, opts, a) { var o = M(q, opts, a); o.ctx = TXT; return o; }
+var lect = [
+  R('¿Desde cuándo viajan peregrinos a Santiago?', ['Desde el siglo IX', 'Desde el siglo XIX', 'Desde 1987', 'Desde 1993'], 'Desde el siglo IX'),
+  R('Según la tradición, ¿qué hay en Santiago?', ['La tumba del apóstol Santiago', 'El primer albergue', 'Un palacio real', 'La tumba de Cristóbal Colón'], 'La tumba del apóstol Santiago'),
+  R('¿Cuál de estos motivos aparece en el texto?', ['Meditar', 'Comprar recuerdos', 'Trabajar', 'Aprender a cocinar'], 'Meditar'),
+  R('¿Cómo se puede hacer el Camino, según el texto?', ['A pie, en bicicleta o a caballo', 'En coche o en tren', 'Solo a pie', 'En barco'], 'A pie, en bicicleta o a caballo'),
+  R('¿Se puede hacer en grupo?', ['Sí, solo o en grupo', 'No, solo se hace solo', 'No, solo en grupo', 'El texto no lo dice'], 'Sí, solo o en grupo'),
+  R('¿Qué significa « inolvidable »?', ['inoubliable', 'invivable', 'fatigant', 'inutile'], 'inoubliable'),
+  R('« Pueblos llenos de encanto » : des villages…', ['pleins de charme', 'pleins de monde', 'presque vides', 'très modernes'], 'pleins de charme'),
+  R('¿Qué hizo el Consejo de Europa en 1987?', ['Reconoció el Camino como Itinerario Cultural Europeo', 'Declaró la ciudad Patrimonio de la Humanidad', 'Construyó albergues', 'Cerró el Camino'], 'Reconoció el Camino como Itinerario Cultural Europeo'),
+  R('¿Qué declaró la Unesco en 1985?', ['La ciudad de Santiago Patrimonio de la Humanidad', 'El Camino Patrimonio de la Humanidad', 'El Camino Itinerario Europeo', 'La catedral monumento nacional'], 'La ciudad de Santiago Patrimonio de la Humanidad'),
+  R('¿En qué año se declaró Patrimonio el Camino?', ['1993', '1985', '1987', '2003'], '1993')
+];
+
+function all(pool) { return [{ n: pool.length, pool: pool }]; }
+window.GAME = {
+  id: 'camino', tag: 'CAMINO', title: 'PASAPORTE', sub: 'Unidad 4 · El Camino de Santiago', classe: '5LM3',
+  nQ: 10, passPct: 75, finalN: 28, profPass: '5LM3prof',
+  modules: [
+    { id: 'gustv', emoji: '❤️', title: 'Gustar y verbos parecidos', desc: 'Todo el vocabulario', retry: true, groups: all(GUSTV) },
+    { id: 'gustg', emoji: '🗣️', title: 'La frase con gustar', desc: 'me, te, le… · gusta o gustan · responder', groups: [{ n: 5, pool: gustPron }, { n: 5, pool: gustVerb }, { n: 3, pool: gustMcq }] },
+    { id: 'aloj', emoji: '🛏️', title: 'Los alojamientos', desc: 'Albergue, parador, casa rural…', groups: [{ n: 10, pool: ALOJ }] },
+    { id: 'mochila', emoji: '🎒', title: 'La mochila', desc: 'Lo que lleva el peregrino', groups: [{ n: 10, pool: MOCH }] },
+    { id: 'tiempo', emoji: '⛅', title: 'El tiempo', desc: 'Todo el vocabulario', retry: true, groups: all(TIEMPO) },
+    { id: 'muy', emoji: '🌡️', title: '¿Muy o mucho?', desc: 'Intensidad y cantidad', groups: [{ n: 10, pool: muy }] },
+    { id: 'deportes', emoji: '🚴', title: 'Los deportes y el material', desc: 'Todo el vocabulario', retry: true, groups: all(DEP) },
+    { id: 'serv', emoji: '🔄', title: 'Adjetivos con ser y estar', desc: 'El sentido cambia', retry: true, groups: all(SEV) },
+    { id: 'serg', emoji: '📍', title: '¿Ser o estar?', desc: 'Completa las frases', groups: [{ n: 12, pool: seg }] },
+    { id: 'regalos', emoji: '🎁', title: 'Recuerdos y regalos', desc: 'Todo el vocabulario', retry: true, groups: all(REG) },
+    { id: 'tiendas', emoji: '🏪', title: 'Las tiendas', desc: 'Todas las tiendas y dónde comprar', retry: true, groups: all(TIE).concat([{ n: 5, pool: donde }]) },
+    { id: 'perreg', emoji: '✅', title: 'Perfecto: regulares', desc: 'he hablado, has comido…', groups: [{ n: 2, pool: perUse }, { n: 8, pool: perReg }] },
+    { id: 'perirr', emoji: '⚙️', title: 'Perfecto: irregulares', desc: 'abierto, dicho, hecho, visto…', groups: [{ n: 4, pool: perPart }, { n: 8, pool: perIrr }] },
+    { id: 'lectura', emoji: '📖', title: 'Lectura: el Camino', desc: 'Compréhension du texte', noShuffle: true, groups: [{ n: 10, pool: lect }] }
+  ]
+};
+
+/* ===== MOTEUR PASAPORTE (commun aux jeux 5LM3) ===== */
+(function () {
+  'use strict';
+  var G = window.GAME;
+  var app = document.getElementById('app');
+  var KEY = 'pasaporte5lm3_' + G.id;
+  var PASS = G.profPass || '5LM3prof';
+  var SALT = 'arlon5lm3';
+  var S = { prenom: '', classe: G.classe || '5LM3', mods: {}, started: false };
+  var Q = null;          // session de quiz en cours
+  var ACCENTS = ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'];
+
+  /* ---------- stockage protégé ---------- */
+  function load() {
+    try {
+      var r = window.localStorage.getItem(KEY);
+      if (r) {
+        var o = JSON.parse(r);
+        if (o && typeof o === 'object') {
+          S.prenom = o.prenom || '';
+          S.classe = o.classe || S.classe;
+          S.mods = o.mods || {};
+          S.started = !!(o.started || o.prenom);
+        }
+      }
+    } catch (e) { /* stockage bloqué : on continue sans sauvegarde */ }
+  }
+  function save() {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({ prenom: S.prenom, classe: S.classe, mods: S.mods, started: S.started }));
+    } catch (e) { }
+  }
+
+  /* ---------- utilitaires ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function sample(a, n) { return shuffle(a).slice(0, Math.min(n, a.length)); }
+  function clone(o) { if (o.alts) o = o.alts[Math.floor(Math.random() * o.alts.length)]; var c = {}; for (var k in o) { c[k] = o[k]; } return c; }
+  function modById(id) { for (var i = 0; i < G.modules.length; i++) { if (G.modules[i].id === id) return G.modules[i]; } return null; }
+  function pct(n) { return Math.round(n * 100); }
+  function modN(m) { var t = 0; (m.groups || []).forEach(function (g) { t += g.n; }); return t; }
+
+  /* ---------- normalisation : accents et majuscules tolérés, ñ jamais ---------- */
+  function cleanBase(s) {
+    s = String(s).normalize('NFC').toLowerCase();
+    s = s.replace(/[¿?¡!.,;:"“”«»()\/]/g, ' ').replace(/\s+/g, ' ').trim();
+    return s;
+  }
+  function norm(s) {
+    s = cleanBase(s).replace(/ñ/g, '\u0001').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\u0001/g, 'ñ');
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  var PRON = ['yo', 'tu', 'el', 'ella', 'usted', 'nosotros', 'nosotras', 'vosotros', 'vosotras', 'ellos', 'ellas', 'ustedes'];
+  var ART = ['el', 'la', 'los', 'las', 'un', 'una'];
+  function stripLead(s, list) {
+    var t = s.split(' ');
+    while (t.length > 1 && list.indexOf(norm(t[0])) !== -1) { t.shift(); }
+    return t.join(' ');
+  }
+
+  /* ---------- correction ---------- */
+  function checkTyped(q, raw) {
+    var b = cleanBase(raw);
+    if (q.conj) b = stripLead(b, PRON);
+    if (q.optart) b = stripLead(b, ART);
+    var n = norm(b);
+    if (!n) return { ok: false };
+    if (q.strict) {
+      var accentOnly = false;
+      for (var k = 0; k < q.a.length; k++) {
+        var sb = cleanBase(q.a[k]);
+        if (sb === b) return { ok: true, note: '' };
+        if (norm(sb) === n) accentOnly = true;
+      }
+      return accentOnly ? { ok: false, accent: true } : { ok: false };
+    }
+    for (var i = 0; i < q.a.length; i++) {
+      var ab = cleanBase(q.a[i]);
+      if (norm(ab) === n) {
+        var note = '';
+        if (ab !== b && !(q.conj && ab === cleanBase(raw))) { note = q.a[i]; }
+        return { ok: true, note: note };
+      }
+    }
+    return { ok: false };
+  }
+  function checkTiles(q, words) {
+    var n = norm(words.join(' '));
+    var all = [q.a].concat(q.alt || []);
+    for (var i = 0; i < all.length; i++) { if (norm(all[i]) === n) return true; }
+    return false;
+  }
+
+  /* ---------- construction des questions ---------- */
+  function poolsOf(m) {
+    var out = [];
+    (m.groups || []).forEach(function (g) { out = out.concat(g.pool); });
+    return out;
+  }
+  function buildModule(m) {
+    var qs = [];
+    m.groups.forEach(function (g) {
+      qs = qs.concat(sample(g.pool, g.n).map(function (q) { var c = clone(q); c.mod = m.id; return c; }));
+    });
+    return m.noShuffle ? qs : shuffle(qs);
+  }
+  function buildFinal() {
+    var per = Math.ceil(G.finalN / G.modules.length), qs = [];
+    G.modules.forEach(function (m) {
+      qs = qs.concat(sample(poolsOf(m), per).map(function (q) { var c = clone(q); c.mod = m.id; return c; }));
+    });
+    return shuffle(qs).slice(0, G.finalN);
+  }
+
+  /* ---------- code résultat ---------- */
+  function hash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
+    h = Math.abs(h ^ 0x5bd1e995);
+    return ('0000' + h.toString(36).toUpperCase()).slice(-4);
+  }
+  function asciiName(s) {
+    return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase() || 'ANON';
+  }
+  function stampedCount() {
+    var c = 0;
+    G.modules.forEach(function (m) { if (S.mods[m.id] && S.mods[m.id].stamped) c++; });
+    return c;
+  }
+  function allStamped() { return stampedCount() === G.modules.length; }
+  function makeCode() {
+    var bits = '', sum = 0, cnt = 0, i;
+    for (i = 0; i < G.modules.length; i++) {
+      var r = S.mods[G.modules[i].id];
+      if (r && r.stamped) { bits += '1'; sum += r.best; cnt++; } else { bits += '0'; }
+    }
+    var f = S.mods.final;
+    if (f && f.stamped) { bits += '1'; sum += f.best; cnt++; } else { bits += '0'; }
+    var hex = parseInt(bits, 2).toString(16).toUpperCase();
+    var avg = cnt ? Math.round(sum / cnt) : 0;
+    var d = new Date();
+    var ddmm = ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2);
+    var parts = [asciiName(S.prenom), asciiName(S.classe), G.tag, hex, String(avg), ddmm];
+    return parts.join('-') + '-' + hash(parts.join('|') + SALT);
+  }
+  function decodeCode(code) {
+    var p = String(code).trim().toUpperCase().split('-');
+    if (p.length !== 7) return null;
+    var chk = p[6], parts = p.slice(0, 6);
+    var valid = hash(parts.join('|') + SALT) === chk;
+    var n = G.modules.length + 1;
+    var bits = ('0000000000000000' + parseInt(parts[3], 16).toString(2)).slice(-n);
+    return { prenom: parts[0], classe: parts[1], tag: parts[2], bits: bits, avg: parts[4], date: parts[5], valid: valid };
+  }
+
+  /* ---------- écrans ---------- */
+  function setScreen(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+
+  function cover(sub) {
+    return '<div class="cover"><div class="crest">★</div><div class="ctitle">' + esc(G.title) + '</div>' +
+      '<div class="csub">' + esc(G.sub) + '</div>' + (sub ? '<div class="cwho">' + sub + '</div>' : '') + '</div>';
+  }
+
+  function screenWelcome() {
+    setScreen(cover('') +
+      '<div class="panel"><h2>¡Bienvenido/a!</h2>' +
+      '<p>Ce pasaporte te permet de réviser l’unité. Chaque thème réussi à <b>' + G.passPct + ' %</b> te donne un tampon. ' +
+      'Tu peux recommencer autant de fois que tu veux, il n’y a aucune pression. Le but : <b>progresser</b>.</p>' +
+      '<label>Ton prénom <small>(facultatif)</small><input id="inPrenom" maxlength="30" autocomplete="off" value="' + esc(S.prenom) + '"></label>' +
+      '<label>Ta classe <small>(facultatif)</small><input id="inClasse" maxlength="10" autocomplete="off" value="' + esc(S.classe) + '"></label>' +
+      '<button class="btn big" id="btnStart">Entrar ▶</button></div>' + footer());
+    document.getElementById('btnStart').onclick = function () {
+      S.prenom = document.getElementById('inPrenom').value.trim();
+      S.classe = document.getElementById('inClasse').value.trim() || '5LM3';
+      S.started = true; save(); screenMenu();
+    };
+    bindFooter();
+  }
+
+  function footer() {
+    return '<div class="foot"><a href="#" id="lnkProf">🔒 Prof</a></div>';
+  }
+  function bindFooter() {
+    var l = document.getElementById('lnkProf');
+    if (l) l.onclick = function (e) { e.preventDefault(); screenProfLogin(); };
+  }
+
+  function stampHTML(m, r, idx) {
+    var rot = [-8, 6, -4, 9, -10, 5, -6, 8, -3, 7, -9][idx % 11];
+    if (r && r.stamped) {
+      return '<div class="stamp on" style="transform:rotate(' + rot + 'deg)"><span>VISADO</span><b>' + esc(r.date || '') + '</b></div>';
+    }
+    return '<div class="stamp off"><span>' + (r && r.tries ? pct(r.last / 100) + ' %' : '·') + '</span></div>';
+  }
+
+  function screenMenu() {
+    var n = stampedCount(), tot = G.modules.length, html = '';
+    html += cover('Clase ' + esc(S.classe));
+    html += '<div class="panel"><div class="prog"><div class="progbar"><i style="width:' + pct(n / tot) + '%"></i></div>' +
+      '<span>' + n + ' / ' + tot + ' tampons</span></div>' +
+      '<p class="small">Choisis un thème. Il faut <b>' + G.passPct + ' % de bonnes réponses</b> pour obtenir le tampon.</p></div>';
+    html += '<div class="grid">';
+    G.modules.forEach(function (m, i) {
+      var r = S.mods[m.id];
+      html += '<button class="card' + (r && r.stamped ? ' done' : '') + '" data-id="' + m.id + '">' +
+        '<div class="cemoji">' + m.emoji + '</div><div class="ctxt"><b>' + esc(m.title) + '</b><small>' + esc(m.desc) + ' · ' + modN(m) + ' questions</small>' +
+        (r && r.tries ? '<em>Meilleur score : ' + r.best + ' %</em>' : '') + '</div>' + stampHTML(m, r, i) + '</button>';
+    });
+    var fr = S.mods.final, locked = !allStamped();
+    html += '<button class="card final' + (locked ? ' locked' : '') + (fr && fr.stamped ? ' done' : '') + '" data-id="final">' +
+      '<div class="cemoji">🛂</div><div class="ctxt"><b>Control final</b><small>' +
+      (locked ? 'Se débloque quand tu as tous les tampons.' : G.finalN + ' questions mélangées de toute l’unité') + '</small>' +
+      (fr && fr.tries ? '<em>Meilleur score : ' + fr.best + ' %</em>' : '') + '</div>' + stampHTML(null, fr, 10) + '</button>';
+    html += '</div>';
+    html += '<div class="panel row"><button class="btn" id="btnCode">📋 Mon code résultat</button>' +
+      '<button class="btn ghost" id="btnWho">Tout recommencer à zéro</button></div>' + footer();
+    setScreen(html);
+    var cards = app.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].onclick = function () {
+        var id = this.getAttribute('data-id');
+        if (id === 'final' && !allStamped()) { return; }
+        startQuiz(id);
+      };
+    }
+    document.getElementById('btnCode').onclick = screenCode;
+    var bw = document.getElementById('btnWho');
+    bw.onclick = function () {
+      if (bw.getAttribute('data-sure') !== '1') {
+        bw.setAttribute('data-sure', '1'); bw.textContent = 'Sûr(e) ? Les tampons seront effacés';
+        bw.className = 'btn danger';
+        return;
+      }
+      S = { prenom: '', classe: G.classe || '5LM3', mods: {}, started: false }; save(); screenWelcome();
+    };
+    bindFooter();
+  }
+
+  function screenCode() {
+    var code = makeCode();
+    setScreen(cover('Clase ' + esc(S.classe)) +
+      '<div class="panel"><h2>Mon code résultat</h2>' +
+      '<p>Recopie ce code et donne-le à ton professeur (ajoute ton prénom si tu ne l’as pas écrit au début) : il montre où tu en es (' + stampedCount() + ' / ' + G.modules.length + ' tampons' +
+      ((S.mods.final && S.mods.final.stamped) ? ' + Control final' : '') + ').</p>' +
+      '<div class="code" id="codeBox">' + esc(code) + '</div>' +
+      '<div class="row"><button class="btn" id="btnCopy">Copier</button><button class="btn ghost" id="btnBack">🏠 Menú principal</button></div>' +
+      '<p class="small">Le code change quand tu gagnes de nouveaux tampons : génère-le à nouveau quand tu as fini.</p></div>');
+    document.getElementById('btnBack').onclick = screenMenu;
+    document.getElementById('btnCopy').onclick = function () {
+      var b = this;
+      try {
+        navigator.clipboard.writeText(code).then(function () { b.textContent = '¡Copiado! ✓'; }, function () { b.textContent = 'Sélectionne et copie à la main'; });
+      } catch (e) { b.textContent = 'Sélectionne et copie à la main'; }
+    };
+  }
+
+  /* ---------- quiz ---------- */
+  function startQuiz(id) {
+    var isFinal = id === 'final', m = isFinal ? null : modById(id);
+    Q = {
+      id: id, isFinal: isFinal,
+      title: isFinal ? 'Control final' : m.title,
+      list: isFinal ? buildFinal() : buildModule(m),
+      i: 0, ok: 0, log: [], answered: false, retry: !isFinal && !!m.retry
+    };
+    Q.n0 = Q.list.length;
+    renderQ();
+  }
+
+  function renderQ() {
+    var q = Q.list[Q.i], N = Q.list.length, html = '';
+    Q.answered = false;
+    html += '<div class="qhead"><button class="btn ghost small" id="btnQuit">🏠 Menú principal</button><span>' + (Q.i + 1) + ' / ' + N + '</span></div>';
+    html += '<div class="qtitle">' + esc(Q.title) + '</div>';
+    html += '<div class="progbar thin"><i style="width:' + pct(Q.i / N) + '%"></i></div>';
+    html += '<div class="qcard">';
+    if (q.again) { html += '<p class="small">🔁 On reprend un mot raté (le score ne change pas).</p>'; }
+    if (q.ctx) { html += '<div class="ctx">' + q.ctx + '</div>'; }
+    html += '<div class="qtext">' + q.q + '</div>';
+    if (q.t === 'typed') {
+      html += '<input id="ans" class="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escribe aquí…">' +
+        '<div class="keys">' + ACCENTS.map(function (c) { return '<button class="key" data-c="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
+        '<div class="row"><button class="btn ghost" id="btnHint">💡 Indice</button><button class="btn" id="btnOk">Validar</button></div><div id="hint" class="hint"></div>';
+    } else if (q.t === 'mcq') {
+      q.shown = shuffle(q.opts);
+      html += '<div class="opts">' + q.shown.map(function (o, k) { return '<button class="opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+    } else if (q.t === 'tiles') {
+      q.placed = [];
+      html += '<div class="tilezone" id="tz"></div><div class="tilebank" id="tb"></div>' +
+        '<div class="row"><button class="btn ghost" id="btnClr">Borrar</button><button class="btn" id="btnOk">Validar</button></div>';
+    }
+    else if (q.t === 'match') {
+      q.sel = sample(q.pairs, q.k || 4);
+      q.rights = shuffle(q.sel.map(function (p) { return p[1]; }));
+      html += '<div class="matchgrid"><div id="ml"></div><div id="mr"></div></div>' +
+        '<div class="row"><button class="btn ghost" id="btnClr">Borrar</button><button class="btn" id="btnOk">Validar</button></div>';
+    }
+    html += '<div id="fb"></div></div>';
+    html += '<div class="row"><button class="link" id="btnQuit2">← Volver al menú principal</button></div>';
+    setScreen(html);
+    document.getElementById('btnQuit').onclick = function () { screenMenu(); };
+    document.getElementById('btnQuit2').onclick = function () { screenMenu(); };
+    if (q.t === 'typed') bindTyped(q);
+    else if (q.t === 'mcq') bindMcq(q);
+    else if (q.t === 'match') bindMatch(q);
+    else bindTiles(q);
+  }
+
+  function bindTyped(q) {
+    var inp = document.getElementById('ans');
+    inp.focus();
+    var keys = app.querySelectorAll('.key');
+    for (var i = 0; i < keys.length; i++) {
+      keys[i].onmousedown = function (e) { e.preventDefault(); };
+      keys[i].onclick = function () {
+        if (Q.answered) return;
+        var c = this.getAttribute('data-c'), s = inp.selectionStart || inp.value.length, e = inp.selectionEnd || s;
+        inp.value = inp.value.slice(0, s) + c + inp.value.slice(e);
+        inp.focus(); try { inp.setSelectionRange(s + 1, s + 1); } catch (x) { }
+      };
+    }
+    document.getElementById('btnHint').onclick = function () {
+      var a = q.a[0], h = a.charAt(0);
+      for (var k = 1; k < a.length; k++) { h += a.charAt(k) === ' ' ? ' ' : (/[a-zA-ZáéíóúüñÁÉÍÓÚÑ]/.test(a.charAt(k)) ? ' _' : a.charAt(k)); }
+      document.getElementById('hint').textContent = 'Commence par « ' + a.charAt(0) + ' » · ' + h;
+    };
+    var go = function () {
+      if (Q.answered) return;
+      var v = inp.value;
+      if (!v.trim()) { inp.focus(); return; }
+      var r = checkTyped(q, v);
+      inp.disabled = true;
+      feedback(q, r.ok, v, r.accent ? 'Presque ! Ici l’<b>accent écrit est obligatoire</b>.' : r.note);
+    };
+    document.getElementById('btnOk').onclick = go;
+    inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+  }
+
+  function bindMcq(q) {
+    var bs = app.querySelectorAll('.opt');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].onclick = function () {
+        if (Q.answered) return;
+        var k = +this.getAttribute('data-k'), pick = q.shown[k], ok = pick === q.a;
+        for (var j = 0; j < bs.length; j++) {
+          bs[j].disabled = true;
+          if (q.shown[j] === q.a) bs[j].className = 'opt right';
+        }
+        if (!ok) this.className = 'opt wrong';
+        feedback(q, ok, pick, '');
+      };
+    }
+  }
+
+  function bindTiles(q) {
+    var bank = shuffle(q.words.map(function (w, i) { return { w: w, i: i }; }));
+    var placed = [];
+    function draw() {
+      var tz = document.getElementById('tz'), tb = document.getElementById('tb');
+      tz.innerHTML = placed.length ? placed.map(function (o, k) { return '<button class="tile in" data-p="' + k + '">' + esc(o.w) + '</button>'; }).join('') : '<span class="ph">Toca las palabras en orden…</span>';
+      tb.innerHTML = bank.map(function (o, k) { return '<button class="tile" data-b="' + k + '">' + esc(o.w) + '</button>'; }).join('');
+      if (Q.answered) return;
+      var t1 = tz.querySelectorAll('.tile'), t2 = tb.querySelectorAll('.tile'), k;
+      for (k = 0; k < t1.length; k++) {
+        t1[k].onclick = function () { var p = +this.getAttribute('data-p'); bank.push(placed.splice(p, 1)[0]); draw(); };
+      }
+      for (k = 0; k < t2.length; k++) {
+        t2[k].onclick = function () { var b = +this.getAttribute('data-b'); placed.push(bank.splice(b, 1)[0]); draw(); };
+      }
+    }
+    draw();
+    document.getElementById('btnClr').onclick = function () { if (Q.answered) return; bank = bank.concat(placed); placed = []; draw(); };
+    document.getElementById('btnOk').onclick = function () {
+      if (Q.answered || !placed.length) return;
+      var words = placed.map(function (o) { return o.w; });
+      feedback(q, checkTiles(q, words), words.join(' '), '');
+    };
+  }
+
+  function bindMatch(q) {
+    var n = q.sel.length, map = [], selL = null, i;
+    for (i = 0; i < n; i++) map.push(-1);
+    function draw() {
+      var ml = document.getElementById('ml'), mr = document.getElementById('mr'), h1 = '', h2 = '', j;
+      for (i = 0; i < n; i++) {
+        var cl = 'm c' + i + (selL === i ? ' sel' : '') + (map[i] !== -1 ? ' pair' : '');
+        h1 += '<button class="' + cl + '" data-l="' + i + '">' + esc(q.sel[i][0]) + '</button>';
+      }
+      for (j = 0; j < n; j++) {
+        var owner = map.indexOf(j), c2 = 'm' + (owner !== -1 ? ' pair c' + owner : '');
+        h2 += '<button class="' + c2 + '" data-r="' + j + '">' + esc(q.rights[j]) + '</button>';
+      }
+      ml.innerHTML = h1; mr.innerHTML = h2;
+      if (Q.answered) return;
+      var bl = ml.querySelectorAll('button'), br = mr.querySelectorAll('button'), k;
+      for (k = 0; k < bl.length; k++) {
+        bl[k].onclick = function () {
+          var x = +this.getAttribute('data-l');
+          if (map[x] !== -1) { map[x] = -1; selL = x; } else { selL = x; }
+          draw();
+        };
+      }
+      for (k = 0; k < br.length; k++) {
+        br[k].onclick = function () {
+          var y = +this.getAttribute('data-r'), o = map.indexOf(y);
+          if (selL === null) { if (o !== -1) { map[o] = -1; } draw(); return; }
+          if (o !== -1) map[o] = -1;
+          map[selL] = y; selL = null; draw();
+        };
+      }
+    }
+    draw();
+    document.getElementById('btnClr').onclick = function () { if (Q.answered) return; for (i = 0; i < n; i++) map[i] = -1; selL = null; draw(); };
+    document.getElementById('btnOk').onclick = function () {
+      if (Q.answered) return;
+      if (map.indexOf(-1) !== -1) { return; }
+      var ok = true, given = [];
+      for (i = 0; i < n; i++) {
+        if (q.rights[map[i]] !== q.sel[i][1]) ok = false;
+        given.push(q.sel[i][0] + ' → ' + q.rights[map[i]]);
+      }
+      q.a = q.sel.map(function (p) { return p[0] + ' → ' + p[1]; }).join(' · ');
+      Q.answered = false;
+      feedback(q, ok, given.join(' · '), '');
+    };
+  }
+
+  var GOOD = ['¡Muy bien!', '¡Perfecto!', '¡Genial!', '¡Eso es!', '¡Excelente!'];
+  var BAD = ['Casi… ¡ánimo!', 'No pasa nada.', 'Mira la corrección.', 'Sigue así, ¡tú puedes!'];
+  function feedback(q, ok, given, note) {
+    Q.answered = true;
+    if (ok && !q.again) Q.ok++;
+    if (!ok && !q.again && Q.retry) { var c = clone(q); c.again = true; Q.list.push(c); }
+    var shown = q.a instanceof Array ? q.a.slice(0, 2).join(' / ') : q.a;
+    if (!q.again) Q.log.push({ q: q.q, ok: ok, shown: shown, given: given });
+    var fb = document.getElementById('fb'), h = '';
+    h += '<div class="fb ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? '✓ ' + GOOD[Math.floor(Math.random() * GOOD.length)] : '✗ ' + BAD[Math.floor(Math.random() * BAD.length)]) + '</b>';
+    if (!ok) h += '<div>Respuesta correcta : <b class="corr">' + esc(shown) + '</b></div>';
+    if (!ok && note) h += '<div class="small">' + note + '</div>';
+    if (ok && note) h += '<div class="small">Attention à l’orthographe : <b>' + esc(note) + '</b></div>';
+    if (q.ex) h += '<div class="ex">' + q.ex + '</div>';
+    h += '</div><div class="row"><button class="btn big" id="btnNext">' + (Q.i + 1 < Q.list.length ? 'Siguiente ▶' : 'Ver resultado ▶') + '</button></div>';
+    fb.innerHTML = h;
+    var nb = document.getElementById('btnNext');
+    nb.onclick = function () { if (Q.i + 1 < Q.list.length) { Q.i++; renderQ(); } else { screenResult(); } };
+    nb.focus();
+  }
+
+  function screenResult() {
+    var N = Q.n0, p = Q.ok / N, score = pct(p);
+    var passed = score >= G.passPct, rec = S.mods[Q.id] || { best: 0, stamped: false, tries: 0, last: 0 };
+    var first = passed && !rec.stamped;
+    rec.tries++; rec.last = score; if (score > rec.best) rec.best = score;
+    if (passed && !rec.stamped) { rec.stamped = true; var d = new Date(); rec.date = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2); }
+    S.mods[Q.id] = rec; save();
+    var msg = score >= 90 ? '¡Excelente! Dominas este tema.' : passed ? '¡Muy bien! Tema validado.' : score >= 50 ? 'Casi lo tienes. Mira tus errores y vuelve a intentarlo.' : 'No pasa nada : esto es aprender. Relee la corrección y reintenta.';
+    var html = '<div class="panel center"><h2>' + esc(Q.title) + '</h2>';
+    html += '<div class="bigscore ' + (passed ? 'ok' : 'ko') + '">' + Q.ok + ' / ' + N + ' <small>(' + score + ' %)</small></div>';
+    if (passed) html += '<div class="stamp on big" style="transform:rotate(-7deg)"><span>VISADO</span><b>' + esc(rec.date) + '</b></div>';
+    html += '<p class="msg">' + msg + '</p>';
+    if (first) html += '<p class="small">🎉 Nouveau tampon dans ton pasaporte !</p>';
+    if (Q.isFinal && passed) html += '<p class="msg"><b>🏆 ¡Pasaporte completo! Génère ton code résultat et montre-le à ton professeur.</b></p>';
+    html += '</div>';
+    var wrong = Q.log.filter(function (l) { return !l.ok; });
+    if (wrong.length) {
+      html += '<div class="panel"><h3>À revoir</h3><ul class="rev">' + wrong.map(function (l) {
+        return '<li><div>' + l.q + '</div><div class="small">Tu as écrit : <i>' + esc(l.given) + '</i></div><div>→ <b class="corr">' + esc(l.shown) + '</b></div></li>';
+      }).join('') + '</ul></div>';
+    }
+    html += '<div class="panel row"><button class="btn" id="btnAgain">↻ Reintentar</button><button class="btn ghost" id="btnMenu">Menú</button><button class="btn ghost" id="btnCode2">Código</button></div>';
+    setScreen(html);
+    var id = Q.id;
+    document.getElementById('btnAgain').onclick = function () { startQuiz(id); };
+    document.getElementById('btnMenu').onclick = screenMenu;
+    document.getElementById('btnCode2').onclick = screenCode;
+  }
+
+  /* ---------- zone prof ---------- */
+  function screenProfLogin() {
+    setScreen(cover('Zone professeur') + '<div class="panel"><label>Mot de passe<input id="pw" type="password" autocomplete="off"></label><div id="pwErr" class="err"></div>' +
+      '<div class="row"><button class="btn" id="pwGo">Entrer</button><button class="btn ghost" id="pwBack">← Volver</button></div></div>');
+    var go = function () {
+      if (document.getElementById('pw').value === PASS) { screenProf(); }
+      else { document.getElementById('pwErr').textContent = 'Mot de passe incorrect.'; }
+    };
+    document.getElementById('pwGo').onclick = go;
+    document.getElementById('pw').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+    document.getElementById('pwBack').onclick = function () { S.started ? screenMenu() : screenWelcome(); };
+  }
+  function screenProf() {
+    setScreen(cover('Zone professeur') + '<div class="panel"><h2>Vérifier un code élève</h2>' +
+      '<input id="cin" class="ans" placeholder="PRENOM-5LM3-' + G.tag + '-…" autocomplete="off">' +
+      '<div class="row"><button class="btn" id="cGo">Vérifier</button></div><div id="cOut"></div></div>' +
+      '<div class="panel"><h3>Cet appareil</h3><p class="small">Tampons enregistrés ici pour <b>' + esc(S.prenom || '(sans nom)') + '</b> : ' + stampedCount() + ' / ' + G.modules.length + '.</p>' +
+      '<div class="row"><button class="btn danger" id="cReset">Effacer toutes les données de cet appareil</button><button class="btn ghost" id="cBack">← Volver</button></div></div>');
+    document.getElementById('cGo').onclick = function () {
+      var d = decodeCode(document.getElementById('cin').value), out = document.getElementById('cOut');
+      if (!d) { out.innerHTML = '<div class="fb bad">Format de code non reconnu.</div>'; return; }
+      var list = G.modules.map(function (m, i) { return '<li>' + (d.bits.charAt(i) === '1' ? '✅' : '⬜') + ' ' + esc(m.title) + '</li>'; });
+      list.push('<li>' + (d.bits.charAt(G.modules.length) === '1' ? '✅' : '⬜') + ' Control final</li>');
+      out.innerHTML = '<div class="fb ' + (d.valid ? 'good' : 'bad') + '"><b>' + (d.valid ? '✓ Code valide' : '✗ Code invalide (somme de contrôle incorrecte)') + '</b>' +
+        '<div>Élève : <b>' + esc(d.prenom) + '</b> · ' + esc(d.classe) + ' · unité ' + esc(d.tag) + '</div>' +
+        '<div>Moyenne des meilleurs scores : <b>' + esc(d.avg) + ' %</b> · généré le ' + esc(d.date.slice(0, 2) + '/' + d.date.slice(2)) + '</div><ul class="rev">' + list.join('') + '</ul></div>';
+    };
+    document.getElementById('cBack').onclick = function () { S.started ? screenMenu() : screenWelcome(); };
+    var rb = document.getElementById('cReset');
+    rb.onclick = function () {
+      if (rb.getAttribute('data-sure') !== '1') { rb.setAttribute('data-sure', '1'); rb.textContent = 'Confirmer l’effacement'; return; }
+      S = { prenom: '', classe: G.classe || '5LM3', mods: {}, started: false }; save(); screenWelcome();
+    };
+  }
+
+  /* ---------- démarrage ---------- */
+  load();
+  window.__pasaporte = { getQ: function () { return Q; }, checkTyped: checkTyped, checkTiles: checkTiles, norm: norm, G: G, makeCode: makeCode, decodeCode: decodeCode, buildModule: buildModule, buildFinal: buildFinal };
+  if (S.started) screenMenu(); else screenWelcome();
+})();
+
+</script></body></html>
